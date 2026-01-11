@@ -1,0 +1,88 @@
+Useful Command using VIM
+
+1. ctags -R *
+
+2. dir /B /S *.c *.cpp *.h > cscope.files
+   cscope -b -R
+
+3. 
+
+   "   's'   symbol: find all references to the token under cursor
+    "   'g'   global: find global definition(s) of the token under cursor
+    "   'c'   calls:  find all calls to the function name under cursor
+    "   't'   text:   find all instances of the text under cursor
+    "   'e'   egrep:  egrep search for the word under cursor
+    "   'f'   file:   open the filename under cursor
+    "   'i'   includes: find files that include the filename under cursor
+    "   'd'   called: find functions that function under cursor calls
+
+cscope command
+
+찾을려고 하는 symbol 위에서 ‘CTRL+\,s’ (컨트롤-역슬래시 입력하고 그냥 s)를 입력
+
+s : symbol
+g : definition
+d : function called by this function
+c : function calling this function
+
+예)
+
+: cs find s STRING
+: cs find e STRING
+
+========================================
+
+vim 명령 모드에서 다음을 입력
+
+ctrl + ] – 커서가 위치하고 있는 함수나 구조체의 정의로 이동
+ctrl + t – 이전 위치로 돌아오기
+ts [name] – name과 일치하는 태그 목록 출력
+ta /[name] – name과 일치하는 태그 목록 이동
+tj [name] – 목록이 한개인 경우 이동, 여러개인 경우 목록 출력
+tn – 다음 태그로 이동 (tag next)
+tp – 이전 태그로 이동 (tag previous)
+tags – 이동한 태그 히스토리 목록 출력
+
+
+:cs [명령]
+– 명령
+help : 도움말:
+예제 : :cs help / :cs
+add : 새 데이타 베이스 더하기
+사용법 : add file|dir [pre-path] [flags]
+예제 : :cs add ./cscope.out
+show : 연결 보여주기
+사용법 : show
+예제 : :cs show
+kill : 연결 끊기
+사용법 : kill # (#은 연결된 데이타베이스 번호로 show 를 통해 확인 가능)
+예제 : :cs kill 0
+reset : 모든 연결 초기화
+사용법 : reset
+예제 : :cs reset
+find : Query for a pattern
+사용법 : find c|d|e|f|g|i|s|t name
+0 또는 s C 심볼 검색
+1 또는 g 전역 선언만 검색
+2 또는 d 이 함수에 의해 호출되는 함수들 검색
+3 또는 c 이 함수를 호출하는 함수들 검색
+4 또는 t 텍스트 문자열을 검색
+5 또는 e 확장 정규식을 사용하여 검색
+7 또는 f 파일 이름을 검색
+8 또는 i 이 파일을 인클루드하는 파일 검색
+예제: :cs find s start_kernel
+:cn 다음 태그
+:cp 이전 태그
+
+==========================================
+
+Ctrl+w , w                             : 윈도우 이동
+Ctrl+w , 방향키 <-, ->, ^ 등으로  : 윈도우 이동
+Ctrl+h,  Ctrl+l                        : 좌우 윈도우 이동
+
+F2 가 윈도우 이동으로 mapping 되어 있으므로 F2를 눌러도 됨.
+
+
+F11, F12 로 vim buffer 간 이동
+
+
